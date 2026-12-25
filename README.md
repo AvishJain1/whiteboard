@@ -10,7 +10,7 @@ Free, works offline, installs to your home screen, and needs no account.
 
 [**Open Wallspace →**](https://avishjain1.github.io/whiteboard/)
 
-<img src="docs/screenshots/board.png.png" width="760" alt="The first board, a trip being planned">
+<img src="docs/screenshots/board.png" width="760" alt="The first board, a trip being planned">
 
 </div>
 
@@ -34,12 +34,12 @@ Online whiteboards want an account and a team before you can draw a box. Wallspa
 
 ## Screenshots
 
-<img src="docs/screenshots/draw.png.png" width="49%" alt="A sticky note selected, with an arrow attached">
-<img src="docs/screenshots/columns.png.png" width="49%" alt="Three columns on the blackboard">
-<img src="docs/screenshots/layers.png.png" width="49%" alt="Two layers, one shown on top">
-<img src="docs/screenshots/boards.png.png" width="49%" alt="All boards, and templates to start from">
-<img src="docs/screenshots/phone.png.png" width="24%" alt="A board on a phone">
-<img src="docs/screenshots/phone-hi.png.png" width="24%" alt="Picking a highlighter on a phone">
+<img src="docs/screenshots/draw.png" width="49%" alt="A sticky note selected, with an arrow attached">
+<img src="docs/screenshots/columns.png" width="49%" alt="Three columns on the blackboard">
+<img src="docs/screenshots/layers.png" width="49%" alt="Two layers, one shown on top">
+<img src="docs/screenshots/boards.png" width="49%" alt="All boards, and templates to start from">
+<img src="docs/screenshots/phone.png" width="24%" alt="A board on a phone">
+<img src="docs/screenshots/phone-hi.png" width="24%" alt="Picking a highlighter on a phone">
 
 ## Shortcuts
 

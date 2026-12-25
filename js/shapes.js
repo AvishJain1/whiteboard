@@ -123,8 +123,8 @@ export function without(items, ids) {
 }
 /** Copies with new ids. Lines between copied things join the copies. */
 export function copies(list, newId, dx = 0, dy = 0) {
-  const ids = new Map(list.map((i) => [i.id, newId()])); const end = (e) => { const { on, ...r } = e; return ids.has(on) ? { ...r, on: ids.get(on) } : r; };
-  return list.map((i) => { const c = { ...shift(i, dx, dy), id: ids.get(i.id) }; return isLine(i) ? { ...c, a: end(c.a), b: end(c.b) } : c; });
+  const ids = new Map(list.map((i) => [i.id, newId()])); const groups = new Map(); const group = (g) => { if (!groups.has(g)) groups.set(g, newId()); return groups.get(g); }; const end = (e) => { const { on, ...r } = e; return ids.has(on) ? { ...r, on: ids.get(on) } : r; };
+  return list.map((i) => { const c = { ...shift(i, dx, dy), id: ids.get(i.id), ...(i.g ? { g: group(i.g) } : {}) }; return isLine(i) ? { ...c, a: end(c.a), b: end(c.b) } : c; });
 }
 export const reorder = (items, ids, front) => { const a = items.filter((i) => ids.has(i.id)); const b = items.filter((i) => !ids.has(i.id)); return front ? [...b, ...a] : [...a, ...b]; };
 
@@ -140,11 +140,19 @@ export function clean(list) {
       if (i.t === 'note') r.bg = pick(i.bg, NOTES, 'yellow'); else if (i.t !== 'img') r.c = pick(i.c, COLORS, 'ink');
       if (i.t === 'text') Object.assign(r, { size: num(i.size, 28, 4, 2000), fixed: Boolean(i.fixed) }); if (['rect', 'oval', 'diamond'].includes(i.t)) Object.assign(r, { sw: num(i.sw, 3), fill: ['tint', 'solid'].includes(i.fill) ? i.fill : 'none' });
     }
-    if (r) { seen.add(r.id); out.push(r); }
+    if (r) { for (const k of ['g', 'layer']) if (typeof i[k] === 'string' && i[k]) r[k] = i[k]; seen.add(r.id); out.push(r); }
   }
   const joins = new Set(out.filter((i) => BOXES.includes(i.t)).map((i) => i.id)); const end = ({ x, y, on }) => (joins.has(on) ? { x, y, on } : { x, y });
   return out.map((i) => (isLine(i) ? { ...i, a: end(i.a), b: end(i.b) } : i));
 }
+
+/** Keep things in layer order, bottom layer first. Things with no layer, or a deleted one, go on the fallback layer. */
+export function arrange(items, layers, fallback) {
+  const at = new Map(layers.map((l, n) => [l.id, n])); const home = at.has(fallback) ? fallback : layers[0].id;
+  const list = items.map((i) => (at.has(i.layer) ? i : { ...i, layer: home })); return list.map((i, n) => [i, n]).sort((a, b) => at.get(a[0].layer) - at.get(b[0].layer) || a[1] - b[1]).map(([i]) => i);
+}
+/** Picking one thing in a group picks the whole group. */
+export function whole(items, ids) { const g = new Set(items.filter((i) => ids.has(i.id) && i.g).map((i) => i.g)); return new Set([...ids, ...items.filter((i) => g.has(i.g)).map((i) => i.id)]); }
 
 /** Drop points that add nothing (Ramer, Douglas and Peucker), so strokes stay small. */
 export function simplify(p, tol) {

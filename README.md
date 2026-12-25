@@ -26,6 +26,7 @@ Online whiteboards want an account and a team before you can draw a box. Wallspa
 - **Sticky notes** that shrink their writing to fit.
 - **Pictures.** Drop, paste or pick them.
 - **Tidy without trying.** Things snap into line with their neighbours as you drag. Hold Ctrl to switch that off.
+- **Groups and layers.** Group things so they move as one. Put work on layers you can hide, lock and reorder.
 - **Room to move.** Pan, pinch and zoom from 8% to 600%.
 - **Many boards**, with starting points: three columns, a mind map, pros and cons, a week.
 - **Take it with you.** Export the board, or only what's selected, as PNG, SVG or a file that opens again in Wallspace.
@@ -35,7 +36,7 @@ Online whiteboards want an account and a team before you can draw a box. Wallspa
 
 <img src="docs/screenshots/draw.png.png" width="49%" alt="A sticky note selected, with an arrow attached">
 <img src="docs/screenshots/columns.png.png" width="49%" alt="Three columns on the blackboard">
-<img src="docs/screenshots/dark.png.png" width="49%" alt="The same board as a blackboard">
+<img src="docs/screenshots/layers.png.png" width="49%" alt="Two layers, one shown on top">
 <img src="docs/screenshots/boards.png.png" width="49%" alt="All boards, and templates to start from">
 <img src="docs/screenshots/phone.png.png" width="24%" alt="A board on a phone">
 <img src="docs/screenshots/phone-hi.png.png" width="24%" alt="Picking a highlighter on a phone">
@@ -50,6 +51,7 @@ Online whiteboards want an account and a team before you can draw a box. Wallspa
 | `T` `N` | Text, sticky note |
 | `Ctrl Z`, `Ctrl Shift Z` | Undo, redo |
 | `Ctrl D`, or drag with `Alt` | Duplicate |
+| `Ctrl G`, `Ctrl Shift G` | Group, ungroup |
 | `]` `[` | Bring to front, send to back |
 | `+` `-` `0` `1` | Zoom in, zoom out, actual size, fit everything |
 | `Shift` | Straight lines, square shapes, several selections |

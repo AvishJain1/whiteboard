@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { paths, bounds, ends, rim, hit, shift, stretch, without, copies, reorder, simplify, snap, clean, wrap, layout, toSvg, union, smooth, outline, within } from '../js/shapes.js';
+import { paths, bounds, ends, rim, hit, shift, stretch, without, copies, reorder, simplify, snap, clean, arrange, whole, wrap, layout, toSvg, union, smooth, outline, within } from '../js/shapes.js';
 import { TEMPLATES, welcome } from '../js/templates.js';
 
 const R = (id, x, y, w, h, o = {}) => ({ id, t: 'rect', x, y, w, h, c: 'ink', sw: 2, fill: 'none', text: '', ...o });
@@ -28,6 +28,12 @@ test('stretching maps one box onto another', () => {
 test('simplifying keeps corners and drops the rest', () => { const p = [...Array(50)].map((_, i) => [i, 0, 0.5]).concat([...Array(50)].map((_, i) => [49, i, 0.5])); assert.equal(simplify(p, 0.5).length, 3); assert.equal(simplify([[1, 1, 1]], 1).length, 1); });
 test('a drawn corner stays sharp and a gentle curve is smooth', () => { const L = smooth([[0, 0], [100, 0], [100, 100]]); assert.ok(L.includes('L98.5 0Q100 0 100 1.5'), L); assert.ok(smooth([[0, 0], [10, 0], [20, 2]]).includes('L5 0Q10 0')); });
 test('snapping picks the nearest edge or middle', () => { const s = snap({ x: 103, y: 500, w: 50, h: 50 }, [{ x: 0, y: 0, w: 100, h: 100 }], 6); assert.deepEqual([s.dx, s.dy, s.guides.length], [-3, 0, 1]); assert.deepEqual(snap({ x: 27, y: 0, w: 50, h: 100 }, [{ x: 0, y: 0, w: 100, h: 100 }], 6).dx, -2); });
+test('layers keep things in order and never lose one', () => {
+  const L = [{ id: 'low' }, { id: 'high' }]; const l = [R('a', 0, 0, 1, 1, { layer: 'high' }), R('b', 0, 0, 1, 1), R('c', 0, 0, 1, 1, { layer: 'low' }), R('d', 0, 0, 1, 1, { layer: 'deleted' })]; const s = arrange(l, L, 'low'); assert.equal(s.map((i) => i.id).join(''), 'bcda'); assert.ok(s.every((i) => i.layer)); assert.equal(arrange(l, L, 'high').map((i) => i.id).join(''), 'cabd');
+});
+test('groups are picked whole, and copies form their own group', () => {
+  const l = [R('a', 0, 0, 1, 1, { g: 'x' }), R('b', 0, 0, 1, 1, { g: 'x' }), R('c', 0, 0, 1, 1)]; assert.deepEqual([...whole(l, new Set(['a']))].sort(), ['a', 'b']); assert.deepEqual([...whole(l, new Set(['c']))], ['c']); let n = 0; const c = copies(l.slice(0, 2), () => `n${n++}`); assert.equal(c[0].g, c[1].g); assert.notEqual(c[0].g, 'x'); assert.equal(clean(l)[0].g, 'x');
+});
 test('order', () => { const l = ['a', 'b', 'c'].map((i) => R(i, 0, 0, 1, 1)); assert.equal(reorder(l, new Set(['a']), true).map((i) => i.id).join(''), 'bca'); assert.equal(reorder(l, new Set(['c']), false).map((i) => i.id).join(''), 'cab'); });
 test('text wraps at spaces, splits long words and keeps line breaks', () => {
   const m = (t) => t.length; assert.deepEqual(wrap('one two three', 7, m), ['one two', 'three']); assert.deepEqual(wrap('abcdefghij', 4, m), ['abcd', 'efgh', 'ij']); assert.deepEqual(wrap('a\n\nb', 9, m), ['a', '', 'b']); assert.deepEqual(wrap('', 5, m), ['']); assert.deepEqual(wrap('ab', 0, m), ['a', 'b']);

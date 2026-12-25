@@ -1,6 +1,6 @@
 // Offline support: cache the whole app on install and serve it from the cache.
 // Change VERSION whenever a file changes, so installed copies pick up the update.
-const VERSION = 'wallspace-9b324b06';
+const VERSION = 'wallspace-579ab538';
 const PREFIX = 'wallspace-';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',

@@ -3,6 +3,8 @@ import { openDb } from './idb.js';
 import { uid, clamp, prettyDate, toKey } from './dates.js';
 import { COLORS, HIGHLIGHTS, NOTES, BOXES, LINE, isLine, color, paths, bounds, union, overlaps, within, ends, hit, shift, stretch, without, copies, reorder, simplify, snap, clean, arrange, whole, layout, textColor, toSvg } from './shapes.js';
 import { TEMPLATES, welcome } from './templates.js';
+import { setupTour, tourRow } from './tour.js';
+import { TOUR } from './steps.js';
 
 const db = openDb('wallspace', ['boards', 'images']);
 const app = $('#app');
@@ -260,7 +262,7 @@ async function boardsSheet() {
 async function rename(b = board) { const v = await promptSheet({ title: 'Rename board', label: 'Name', value: b.name }); if (!v) return; b.name = v; await db.put('boards', b.id, b); if (b === board) { $('.name span').textContent = v; document.title = `${v}, Wallspace`; } }
 function settings() {
   const K = [['Select', 'V'], ['Move the board', 'H or space'], ['Marker', 'P'], ['Highlighter', 'M'], ['Eraser', 'E'], ['Rectangle, oval, diamond', 'R O D'], ['Line, arrow', 'L A'], ['Text, sticky note', 'T N'], ['Undo, redo', 'Ctrl Z, Shift Z'], ['Duplicate', 'Ctrl D'], ['Group, ungroup', 'Ctrl G, Shift G'], ['Everything', 'Ctrl A'], ['Front, back', '] ['], ['Zoom', '+ -'], ['Fit, actual size', '1 0'], ['Straight or square', 'hold Shift'], ['Copy while dragging', 'hold Alt']];
-  const sh = sheet({ title: 'Settings', className: 'wide', body: h`<div class="settings"><div class="setting"><b>Theme</b>${segmented('theme', prefs.theme, [['auto', 'Auto'], ['light', 'Whiteboard'], ['dark', 'Blackboard']])}</div><div class="setting"><b>Background</b>${segmented('grid', prefs.grid, [['dots', 'Dots'], ['lines', 'Squares'], ['none', 'Plain']])}</div></div><h3>Shortcuts</h3><div class="keys">${K.map(([a, b]) => h`<div>${a}<kbd>${b}</kbd></div>`)}</div><p class="muted">Boards are kept in this browser only. Export a Wallspace file to back one up or move it.</p>` });
+  const sh = sheet({ title: 'Settings', className: 'wide', body: h`<div class="settings">${tourRow}<div class="setting"><b>Theme</b>${segmented('theme', prefs.theme, [['auto', 'Auto'], ['light', 'Whiteboard'], ['dark', 'Blackboard']])}</div><div class="setting"><b>Background</b>${segmented('grid', prefs.grid, [['dots', 'Dots'], ['lines', 'Squares'], ['none', 'Plain']])}</div></div><h3>Shortcuts</h3><div class="keys">${K.map(([a, b]) => h`<div>${a}<kbd>${b}</kbd></div>`)}</div><p class="muted">Boards are kept in this browser only. Export a Wallspace file to back one up or move it.</p>` });
   sh.el.addEventListener('click', (e) => { const b = e.target.closest('[data-seg]'); if (!b) return; setPref(b.dataset.seg, b.dataset.value); $$(`[data-seg=${b.dataset.seg}]`, sh.el).forEach((y) => y.setAttribute('aria-pressed', y === b)); applyTheme(prefs.theme); shelf(); options(); draw(); });
 }
 
@@ -317,4 +319,5 @@ await document.fonts.load(`450 20px "Shantell"`).catch(() => {}); widths.clear()
   // Pictures no board uses any more, left behind by deletes that could have been undone.
   const used = new Set([...boards.values()].flatMap((b) => b.items.filter((i) => i.t === 'img').map((i) => i.src))); for (const k of await db.keys('images')) if (!used.has(k)) db.del('images', k);
 }
+setupTour(TOUR);
 registerServiceWorker();

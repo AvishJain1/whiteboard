@@ -32,6 +32,8 @@ Online whiteboards want an account and a team before you can draw a box. Wallspa
 - **Take it with you.** Export the board, or only what's selected, as PNG, SVG or a file that opens again in Wallspace.
 - **Whiteboard or blackboard**, undo that goes back 200 steps, and full offline use.
 
+New here? A guided tour starts the first time you open it, and lives in Settings after that.
+
 ## Screenshots
 
 <img src="docs/screenshots/draw.png" width="49%" alt="A sticky note selected, with an arrow attached">

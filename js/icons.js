@@ -16,6 +16,7 @@ export const ICONS = {
   undo: '<path d="M8 5L4 9l4 4"/><path d="M4 9h10a5.5 5.5 0 010 11h-3"/>',
   redo: '<path d="M16 5l4 4-4 4"/><path d="M20 9H10a5.5 5.5 0 000 11h3"/>',
   download: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
+  stop: '<rect x="6.5" y="6.5" width="11" height="11" fill="currentColor"/>',
   lock: '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/>',
   image: '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M4 17l5-4 3.5 3 3-2.5 5 4"/>',
   cursor: '<path d="M6 4l13 7.5-5.7 1.4-2.8 5.6z"/>',
